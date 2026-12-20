@@ -94,7 +94,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 #rail .car path.pp{stroke-width:1.5}
 #rail .car path.pt{stroke-width:1.1}
 /* headlight: only lit in dark mode */
-#rail .beam{display:none;fill:url(#beamg);stroke:none}
+#rail .beam{display:none;fill:url(#beamg);stroke:none}#rail #train{pointer-events:auto;cursor:grab;touch-action:none}
 :root[data-theme="dark"] #rail .beam{display:inline}
 :root[data-theme="dark"] #rail .lamp{fill:#FFFFFF}
 @media (prefers-color-scheme:dark){
@@ -497,6 +497,25 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  window.addEventListener('load',update);
  if(window.ResizeObserver)new ResizeObserver(update).observe(wrap);
  update();
+})();
+</script>
+<script>
+/* Drag the train down or up to scroll the page. The train follows the scroll position on its own. */
+(function(){
+ var train=document.getElementById('train'); if(!train)return;
+ var lastY=null;
+ function end(e){ lastY=null; train.style.cursor='grab'; try{train.releasePointerCapture(e.pointerId)}catch(x){} }
+ train.addEventListener('pointerdown',function(e){
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  lastY=e.clientY; train.setPointerCapture(e.pointerId); train.style.cursor='grabbing'; e.preventDefault();
+ });
+ train.addEventListener('pointermove',function(e){
+  if(lastY===null)return;
+  var dy=e.clientY-lastY; lastY=e.clientY;
+  window.scrollBy(0,-dy);
+ });
+ train.addEventListener('pointerup',end);
+ train.addEventListener('pointercancel',end);
 })();
 </script>
 </body>
