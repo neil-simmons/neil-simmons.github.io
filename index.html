@@ -304,7 +304,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
      home=document.getElementById('home'),wrap=document.querySelector('.wrap'),
      reduce=window.matchMedia('(prefers-reduced-motion: reduce)'),
      pts=[],cum=[],L=0,active=false,raf=0,last=0,seed=7,st=0,
-     pos=0,vel=0,thr=0,engaged=false,tgt=0;
+     pos=0,vel=0,thr=0,engaged=false,tgt=0,dragging=false,dragY=null;
  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
  /* point and direction at distance s along the track */
  function at(s){
@@ -452,7 +452,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
  function tick(now){
   raf=0;
-  if(!active)return;
+  if(!active||dragging)return;
   var dt=Math.min(.05,(now-last)/1000||.016);last=now;
   var e=tgt-pos,ae=Math.abs(e);
   /* the driver only sets off once the train has fallen far enough behind */
@@ -471,6 +471,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  }
  function onScroll(){
   if(!active)return;
+  if(dragging){tgt=pos;return}
   tgt=wanted();
   if(reduce.matches){pos=tgt;vel=0;engaged=false;place(pos);return}
   start(); /* one cheap check; the loop only keeps running once the engine is engaged */
@@ -492,31 +493,40 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   place(pos);
   if(Math.abs(tgt-pos)>1.5&&!reduce.matches){engaged=true;start()}
  }
- window.addEventListener('scroll',onScroll,{passive:true});
+ /* Grab mode: pressing the train lets the visitor place it on the track. The page scrolls to match. */
+ var trainEl=document.getElementById('train');
+ function dragTo(np){
+  var dMin=TAIL+PAD,dMax=L-NOSE-PAD;
+  pos=Math.max(dMin,Math.min(dMax,np));tgt=pos;vel=0;engaged=false;place(pos);
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max>0)window.scrollTo(0,Math.round((pos-dMin)/(dMax-dMin)*max));
+ }
+ trainEl.addEventListener('pointerdown',function(e){
+  if(!active)return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  dragging=true;dragY=e.clientY;engaged=false;
+  trainEl.setPointerCapture(e.pointerId);trainEl.style.cursor='grabbing';e.preventDefault();
+ });
+ trainEl.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var dy=e.clientY-dragY;dragY=e.clientY;
+  dragTo(pos+dy);
+ });
+ function endDrag(e){
+  if(!dragging)return;
+  dragging=false;trainEl.style.cursor='grab';
+  try{trainEl.releasePointerCapture(e.pointerId)}catch(x){}
+  /* back to mode 1: the engine takes over from wherever the train was left */
+  tgt=wanted();vel=0;thr=0;engaged=false;
+  if(Math.abs(tgt-pos)>1.5){engaged=true;start()}
+ }
+ trainEl.addEventListener('pointerup',endDrag);
+ trainEl.addEventListener('pointercancel',endDrag); window.addEventListener('scroll',onScroll,{passive:true});
  window.addEventListener('resize',update);
  window.addEventListener('hashchange',update);
  window.addEventListener('load',update);
  if(window.ResizeObserver)new ResizeObserver(update).observe(wrap);
  update();
-})();
-</script>
-<script>
-/* Drag the train down or up to scroll the page. The train follows the scroll position on its own. */
-(function(){
- var train=document.getElementById('train'); if(!train)return;
- var lastY=null;
- function end(e){ lastY=null; train.style.cursor='grab'; try{train.releasePointerCapture(e.pointerId)}catch(x){} }
- train.addEventListener('pointerdown',function(e){
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  lastY=e.clientY; train.setPointerCapture(e.pointerId); train.style.cursor='grabbing'; e.preventDefault();
- });
- train.addEventListener('pointermove',function(e){
-  if(lastY===null)return;
-  var dy=e.clientY-lastY; lastY=e.clientY;
-  window.scrollBy(0,-dy);
- });
- train.addEventListener('pointerup',end);
- train.addEventListener('pointercancel',end);
 })();
 </script>
 </body>
