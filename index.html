@@ -510,7 +510,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  trainEl.addEventListener('pointermove',function(e){
   if(!dragging)return;
   var dy=e.clientY-dragY;dragY=e.clientY;
-  window.scrollBy(0,-dy);   /* the page moves exactly as far as the mouse */
+  window.scrollBy(0,dy);   /* the page moves exactly as far as the mouse */
   pos=wanted();tgt=pos;vel=0;place(pos);   /* the train sits where the page is on the track */
  });
  function endDrag(e){
