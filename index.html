@@ -495,15 +495,6 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  }
  /* Grab mode: pressing the train lets the visitor place it on the track. The page scrolls to match. */
  var trainEl=document.getElementById('train');
- /* distance along the track for a document height y (the track only moves down the page) */
- function sFor(y){
-  if(y<=pts[0][1])return 0;
-  if(y>=pts[pts.length-1][1])return L;
-  var lo=0,hi=pts.length-2;
-  while(lo<hi){var mid=(lo+hi+1)>>1;if(pts[mid][1]<=y)lo=mid;else hi=mid-1}
-  var a=pts[lo],b=pts[lo+1];
-  return cum[lo]+(y-a[1])/((b[1]-a[1])||1)*(cum[lo+1]-cum[lo]);
- }
  function dragTo(np){
   var dMin=TAIL+PAD,dMax=L-NOSE-PAD;
   pos=Math.max(dMin,Math.min(dMax,np));tgt=pos;vel=0;engaged=false;place(pos);
@@ -519,9 +510,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  trainEl.addEventListener('pointermove',function(e){
   if(!dragging)return;
   var dy=e.clientY-dragY;dragY=e.clientY;
-  window.scrollBy(0,dy);   /* the page moves exactly as far as the mouse */
-  var dMin=TAIL+PAD,dMax=L-NOSE-PAD;   /* the train goes to the track point at the height of the cursor */
-  pos=Math.max(dMin,Math.min(dMax,sFor(e.clientY+window.pageYOffset)));tgt=pos;vel=0;place(pos);
+  dragTo(pos+dy);
  });
  function endDrag(e){
   if(!dragging)return;
