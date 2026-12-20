@@ -496,14 +496,14 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  /* Grab mode: pressing the train lets the visitor place it on the track. The page scrolls to match. */
  var trainEl=document.getElementById('train');
  /* fling: after a quick drag, the page keeps scrolling and slows down, and the train follows it */
- var dragV=0,dragT=0,fling=0,flingRaf=0,flingLast=0,FLING_MAX=900; /* top flick speed in px per second */
+ var dragV=0,dragT=0,fling=0,flingRaf=0,flingLast=0,FLING_MAX=1400; /* top flick speed in px per second */
  function flingStep(now){
   var dt=Math.min(.05,(now-flingLast)/1000||.016);flingLast=now;
   var before=window.pageYOffset;
   window.scrollBy(0,fling*dt);
   pos=wanted();tgt=pos;vel=0;engaged=false;place(pos);   /* the train moves with the page, without the engine */
   if(window.pageYOffset===before)fling=0;
-  fling*=Math.exp(-3*dt);
+  fling*=Math.exp(-2.4*dt);
   if(Math.abs(fling)>20){flingRaf=requestAnimationFrame(flingStep)}else{fling=0;flingRaf=0}
  }
  function dragTo(np){
