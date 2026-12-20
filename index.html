@@ -496,7 +496,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  /* Grab mode: pressing the train lets the visitor place it on the track. The page scrolls to match. */
  var trainEl=document.getElementById('train');
  /* fling: after a quick drag, the page keeps scrolling and slows down, and the train follows it */
- var dragV=0,dragT=0,fling=0,flingRaf=0,flingLast=0;
+ var dragV=0,dragT=0,fling=0,flingRaf=0,flingLast=0,FLING_MAX=900; /* top flick speed in px per second */
  function flingStep(now){
   var dt=Math.min(.05,(now-flingLast)/1000||.016);flingLast=now;
   var before=window.pageYOffset;
@@ -529,7 +529,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  });
  function endDrag(e){
   if(!dragging)return;
-  if(Math.abs(dragV)>0.3&&performance.now()-dragT<120){fling=dragV*1000;flingLast=performance.now();flingRaf=requestAnimationFrame(flingStep)}
+  if(Math.abs(dragV)>0.3&&performance.now()-dragT<120){fling=FLING_MAX*Math.tanh(dragV*1000/FLING_MAX);flingLast=performance.now();flingRaf=requestAnimationFrame(flingStep)}
   dragging=false;trainEl.style.cursor='grab';
   try{trainEl.releasePointerCapture(e.pointerId)}catch(x){}
   /* back to mode 1: the engine takes over from wherever the train was left */
