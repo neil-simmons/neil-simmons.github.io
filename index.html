@@ -23,45 +23,45 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 p{margin:0 0 8px}p:last-child{margin:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px 40px}
 .view[hidden]{display:none}
-.hand,h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:400;line-height:1.15;margin:0}
-h1{font-size:clamp(2.4rem,6vw,3.8rem);display:inline-block;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4,12 C40,4 80,18 120,10 C160,4 200,16 240,9 C260,6 280,12 296,8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
-h2{font-size:1.45rem;display:inline-block;margin:0 0 16px;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M2,11 C22,14 58,6 98,11 C136,15 172,5 212,10 C242,13 270,8 298,10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.hand,h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:2.5rem;display:inline-block;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4,12 C40,4 80,18 120,10 C160,4 200,16 240,9 C260,6 280,12 296,8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+h2{font-size:1.4rem;display:inline-block;margin:0 0 16px;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M2,11 C22,14 58,6 98,11 C136,15 172,5 212,10 C242,13 270,8 298,10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
 h1::after,h2::after{content:"";display:block;width:100%;height:11px;margin-top:2px;background:var(--ink);opacity:.85;-webkit-mask:var(--sq) no-repeat 0 0/100% 100%;mask:var(--sq) no-repeat 0 0/100% 100%;filter:url(#pencil)}
-h3{font-size:1.15rem;margin-bottom:4px}
-section{margin-top:34px}
-.soft{color:var(--soft)}.sm{font-size:.86rem}
+h3{font-size:1.4rem;margin-bottom:4px}
+section{margin-top:26px}
+.soft{color:var(--soft)}.sm{font-size:.85rem}
 nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;padding:16px 0}
-nav a{font-family:'Source Serif 4',serif;text-decoration:none;font-size:1.05rem}
+nav a{font-family:'Source Serif 4',serif;text-decoration:none;font-size:1.4rem}
 nav a:hover,nav a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(var(--min,220px),100%),1fr))}
 .card{position:relative;padding:16px;background:var(--paper)}
 .card::before,.ph::before{content:"";position:absolute;inset:-3px;pointer-events:none;filter:url(#pencil);background:linear-gradient(var(--line),var(--line)) left 0 top 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 0 bottom 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 3px top 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) right 3px top 0/1px 100% no-repeat}
 .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--r,4/3);position:relative;
  background:repeating-linear-gradient(135deg,var(--dot) 0 1px,transparent 1px 10px);margin-bottom:12px;text-align:center;padding:6px}
-.ph span{font-family:'Source Sans 3',sans-serif;font-size:.75rem;color:var(--soft);background:var(--paper);padding:0 6px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:.78rem;margin:0 4px 6px 0}
-.btn{display:inline-block;margin-top:10px;font-family:'Source Serif 4',serif;font-size:1.05rem}
+.ph span{font-family:'Source Sans 3',sans-serif;font-size:.85rem;color:var(--soft);background:var(--paper);padding:0 6px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:.85rem;margin:0 4px 6px 0}
+.btn{display:inline-block;margin-top:10px;font-family:'Source Serif 4',serif;font-size:1.4rem}
 ul{margin:6px 0 0;padding-left:1.1em}li{margin-bottom:3px}
-.hero-row{display:flex;gap:22px;align-items:center;margin-top:18px}
-.photo{width:170px;flex:none;margin:0;aspect-ratio:1}
-.statement{font-family:'Source Serif 4',serif;font-weight:300;font-size:clamp(1.1rem,2.2vw,1.45rem);line-height:1.4;max-width:640px}
+.hero-row{display:flex;gap:22px;align-items:center;margin-top:12px}
+.photo{width:124px;flex:none;margin:0;aspect-ratio:1}
+.statement{font-family:'Source Serif 4',serif;font-weight:400;font-size:1.4rem;line-height:1.4;max-width:640px}
 .rec{display:flex;gap:14px;align-items:center}
 .rec .ph{width:132px;flex:none;aspect-ratio:1;margin:0}
 .gpa{display:flex;align-items:baseline;gap:8px;margin:10px 0 8px;padding-top:10px;border-top:1px dashed var(--line)}
-.gpa b{font-family:'Source Serif 4',serif;font-weight:400;font-size:2.1rem;line-height:1}
+.gpa b{font-family:'Source Serif 4',serif;font-weight:400;font-size:2.5rem;line-height:1}
 .edu-list{list-style:none;padding:0;margin:8px 0 0}.edu-list li{margin-bottom:2px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph.has{padding:0;background:none}
 .photo.has,.rec .ph.has{border-radius:22px;overflow:hidden}
 .photo.has::before,.rec .ph.has::before{display:none}
-.tg{font:inherit;font-family:'Source Serif 4',serif;font-size:1.05rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 2px}
+.tg{font:inherit;font-family:'Source Serif 4',serif;font-size:1.4rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 2px}
 .tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .q{margin-top:10px;font-style:italic}
 footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .back{display:inline-block;margin-bottom:14px;font-family:'Source Serif 4',serif}
 .two{grid-template-columns:2fr 1fr}
-.curious .ph{aspect-ratio:2/1!important}.curious h3{font-size:1rem}
-.proj .ph{aspect-ratio:16/9!important}.proj h3{font-size:1.7rem}.proj .card{padding:22px}
+.curious .ph{aspect-ratio:2/1!important}
+.proj .ph{aspect-ratio:16/9!important}.proj h3{font-size:1.4rem}.proj .card{padding:22px}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:104px}}
 </style>
@@ -84,7 +84,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <p class="soft" style="margin-top:12px">Honours Planning (Co-op), University of Waterloo · Toronto</p>
   <div class="hero-row">
    <div class="ph photo has"><img src="img/neil.jpg" alt="Portrait of Neil Simmons smiling" width="500" height="500"></div>
-   <p class="statement">“Planning operates at multiple scales, from the region housing system down to the tree shading a bus stop. I am keenly interested in understanding how optimizations at the smallest scales of our cities can influence the system trajectory, improving quality-of-life at a person’s every step.”</p>
+   <p class="statement">“Planning operates at multiple scales, from the region housing system down to a tree shading a bus stop. I am keenly interested in understanding how optimizations at the smallest scales of our cities can influence the system trajectory, improving quality-of-life at a person’s every step.”</p>
   </div>
  </header>
 
@@ -94,7 +94,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <div class="g" style="--min:420px">
    <div class="card"><h3>Optimization &amp; Transportation</h3><p class="sm">How AI, models and machine learning can optimize transportation at the most granular details to improve high-level metrics like customer satisfaction, reliability and speed. This can include more frequent pedestrian walk signals or algorithms that change the expected arrival time dynamically if previous stops took longer to get to than usual (perhaps because of snow or traffic).</p><p class="sm soft q"><em>How precise can we quantify and model data, and how does this improve the more qualitative experience of transportation?</em></p></div>
    <div class="card"><h3>Housing Economics &amp; Policy</h3><p class="sm">I’ve been trying to understand the overlapping forces behind Ontario’s housing costs: restricted supply, sticky land values, development charges, and presale financing risk. Each has its own caveats hiding how exactly the whole system fits together and what is the most fundamental throttle on housing. It becomes difficult to assess how successful solutions like curbing investors and building more market housing may be.</p><p class="sm soft q"><em>What are truly the ‘best’ systemic solutions to the housing crisis?</em></p></div>
-   <div class="card"><h3>Vision Zero &amp; Pedestrian Comfort</h3><p class="sm">This is just an example, but picture a 4-way intersection with 2 bus routes crossing. Here, planners may use intuition to take into account how valuable it is to place one stop on the near-side and one on the far-side to enable easy transfers. However, I wonder if tools can help expose all the many factors that go into this to enable more data-driven decisions. Or consider the length of a crosswalk vs the cost of a median, and similar small scenarios at every intersection.</p><p class="sm soft q"><em>Can we or even should we ensure that planners or engineers are making these decisions fully justified?</em></p></div>
+   <div class="card"><h3>Vision Zero &amp; Pedestrian Comfort</h3><p class="sm">This is just an example, but picture a 4-way intersection with 2 bus routes crossing. Here, planners may use intuition to take into account how valuable it is to place one stop on the near-side and one on the far-side to enable easy transfers. However, I wonder if tools can help expose all the many factors that go into this to enable more data-driven decisions.</p><p class="sm soft q"><em>Can we or even should we ensure that planners or engineers are making these decisions fully justified?</em></p></div>
    <div class="card"><h3>Data-driven Decisions &amp; Transparency</h3><p class="sm">I am interested in the trade-offs between expert/planning judgement, political judgment and public input. I want to examine where it is most appropriate to use data to make those trade-offs more transparent, so the reasons behind a decision can be questioned while still leaving room for a planner’s intuition.</p><p class="sm soft q"><em>How many decisions should be quantified and weighted?</em></p></div>
   </div>
  </section>
@@ -118,7 +118,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <section>
   <h2>Recognition</h2>
   <div class="g" style="--min:420px">
-   <div class="card rec"><div class="ph has"><img src="img/award.jpg" alt="Neil holding the first place award at the TransitData Challenge" width="400" height="400" loading="lazy"></div><div><h3>1st place, TransitData Challenge</h3><p class="soft sm">2026 · Won for TTC ScheduleWatch and presented at the TransitData Conference.</p></div></div>
+   <div class="card rec"><div class="ph has"><img src="img/award.jpg" alt="Neil holding the first place award at the TransitData Challenge" width="400" height="400" loading="lazy"></div><div><h3>1st place, TransitData Challenge</h3><p class="soft sm">2026 · Won for TTC ScheduleWatch and presented at the International Symposium TransitData2026 hosted at UofT by TAL.</p></div></div>
    <div class="card rec"><div class="ph has"><img src="img/mpact.jpg" alt="Neil presenting the TTC ScheduleWatch poster" width="400" height="400" loading="lazy"></div><div><h3>Mpact poster presentation</h3><p class="soft sm">Sept 2026 · Mpact Transit + Community Conference.</p></div></div>
    <div class="card rec"><div class="ph has"><img src="img/gg.jpg" alt="Neil receiving the Governor General’s Academic Award" width="400" height="400" loading="lazy"></div><div><h3>Governor General’s Academic Award</h3><p class="soft sm">2025 · Highest average at Brebeuf College High School, Grades 11 and 12.</p></div></div>
    <div class="card rec"><div class="ph has"><img src="img/stem.jpg" alt="Neil receiving the Brebeuf STEM Award" width="400" height="400" loading="lazy"></div><div><h3>Brebeuf STEM Award</h3><p class="soft sm">2025 · Most dedication to the STEM program.</p></div></div>
