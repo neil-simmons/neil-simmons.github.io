@@ -495,6 +495,16 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  }
  /* Grab mode: pressing the train lets the visitor place it on the track. The page scrolls to match. */
  var trainEl=document.getElementById('train');
+ /* fling: after a quick drag, the page keeps scrolling and slows down, and the train follows it */
+ var dragV=0,dragT=0,fling=0,flingRaf=0,flingLast=0;
+ function flingStep(now){
+  var dt=Math.min(.05,(now-flingLast)/1000||.016);flingLast=now;
+  var before=window.pageYOffset;
+  window.scrollBy(0,fling*dt);
+  if(window.pageYOffset===before)fling=0;
+  fling*=Math.exp(-3*dt);
+  if(Math.abs(fling)>20){flingRaf=requestAnimationFrame(flingStep)}else{fling=0;flingRaf=0}
+ }
  function dragTo(np){
   var dMin=TAIL+PAD,dMax=L-NOSE-PAD;
   pos=Math.max(dMin,Math.min(dMax,np));tgt=pos;vel=0;engaged=false;place(pos);
@@ -504,16 +514,21 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  trainEl.addEventListener('pointerdown',function(e){
   if(!active)return;
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  dragging=true;dragY=e.clientY;engaged=false;
+  dragging=true;dragY=e.clientY;engaged=false;dragT=0;dragV=0;
+  if(flingRaf){cancelAnimationFrame(flingRaf);flingRaf=0;fling=0}
   trainEl.setPointerCapture(e.pointerId);trainEl.style.cursor='grabbing';e.preventDefault();
  });
  trainEl.addEventListener('pointermove',function(e){
   if(!dragging)return;
   var dy=e.clientY-dragY;dragY=e.clientY;
+  var now=performance.now();
+  if(dragT)dragV=0.6*dragV+0.4*(dy/Math.max(1,now-dragT));
+  dragT=now;
   dragTo(pos+dy);
  });
  function endDrag(e){
   if(!dragging)return;
+  if(Math.abs(dragV)>0.3&&performance.now()-dragT<120){fling=dragV*1000;flingLast=performance.now();flingRaf=requestAnimationFrame(flingStep)}
   dragging=false;trainEl.style.cursor='grab';
   try{trainEl.releasePointerCapture(e.pointerId)}catch(x){}
   /* back to mode 1: the engine takes over from wherever the train was left */
