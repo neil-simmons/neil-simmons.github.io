@@ -501,6 +501,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   var dt=Math.min(.05,(now-flingLast)/1000||.016);flingLast=now;
   var before=window.pageYOffset;
   window.scrollBy(0,fling*dt);
+  pos=wanted();tgt=pos;vel=0;engaged=false;place(pos);   /* the train moves with the page, without the engine */
   if(window.pageYOffset===before)fling=0;
   fling*=Math.exp(-3*dt);
   if(Math.abs(fling)>20){flingRaf=requestAnimationFrame(flingStep)}else{fling=0;flingRaf=0}
