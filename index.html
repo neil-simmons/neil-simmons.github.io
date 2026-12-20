@@ -66,7 +66,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .poster-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:start}
 .screens{display:grid;gap:14px}
 .shot img{display:block;width:100%;height:auto;cursor:zoom-in}
-.poster object{display:block;width:100%;height:90vh;min-height:560px}
+.poster object{display:block;width:100%;height:90vh;min-height:560px}.shot-card{padding:12px}.poster.card{padding:12px}
 @media (max-width:700px){.poster-layout{grid-template-columns:1fr}.poster{order:-1}.poster object{min-height:70vh}}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:104px}}
@@ -220,17 +220,20 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <p style="margin-top:10px"><span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">Python</span><span class="pill">GTFS / AVL</span><span class="pill">KeplerGL</span><span class="pill">Streamlit</span></p>
  <section class="g two">
   <div class="card"><h3>Overview</h3><p>ScheduleWatch grew out of the Toronto Streetcar Study, where I compared stop spacing across about eight cities and built time-distance plots and speed heatmaps of streetcar trips.</p><p>It compares automatic vehicle location data against scheduled GTFS trips to show where and when reliability breaks down, then explains it in plain language for riders and planners.</p></div>
-  <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, 2026</li></ul></div>
+  <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, 2026</li><li>Recognized by the Future Cities Institute</li></ul></div>
  </section>
-  <section><h2>Screens</h2>
+   <section><h2>Screens</h2>
   <div class="poster-layout">
    <div class="screens">
-    <a class="shot" href="img/screen-delay.png" target="_blank" rel="noopener"><img src="img/screen-delay.png" alt="Per-trip mean delay against departure hour" loading="lazy"></a>
-    <a class="shot" href="img/screen-route512.png" target="_blank" rel="noopener"><img src="img/screen-route512.png" alt="Route 512 East stop-by-stop on-time reliability" loading="lazy"></a>
-    <a class="shot" href="img/screen-heatmap.png" target="_blank" rel="noopener"><img src="img/screen-heatmap.png" alt="Median deviation by stop and time of day" loading="lazy"></a>
+    <div class="card shot-card"><a class="shot" href="img/screen-delay.png" target="_blank" rel="noopener"><img src="img/screen-delay.png" alt="Per-trip mean delay against departure hour" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-ridge.png" target="_blank" rel="noopener"><img src="img/screen-ridge.png" alt="Route 512 East stop-by-stop reliability and scheduled time" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-heatmap.png" target="_blank" rel="noopener"><img src="img/screen-heatmap.png" alt="Median deviation by stop and time of day" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-dow.png" target="_blank" rel="noopener"><img src="img/screen-dow.png" alt="Median deviation by stop and day of week" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-daily.png" target="_blank" rel="noopener"><img src="img/screen-daily.png" alt="Daily median deviation over the analysis period" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-adjust.png" target="_blank" rel="noopener"><img src="img/screen-adjust.png" alt="Suggested schedule adjustments by stop" loading="lazy"></a></div>
     <p style="margin-top:6px"><a class="btn" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener">open the TTC ScheduleWatch website →</a></p>
    </div>
-   <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
+   <div class="card poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
   </div>
  </section>
  <section><h2>What it does</h2>
@@ -257,8 +260,8 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <h1>Robotics</h1>
  <p class="soft" style="margin-top:12px">Two robot builds from high school.</p>
  <section class="g" style="--min:340px">
-  <div class="card"><div class="ph"><span>robot 1 photo</span></div><h3>Robot 1</h3><p class="sm">In Grade 10, I built an autonomous robot from scratch. I assembled the motor, built two circuits, attached lights and wired everything.</p><p class="sm">I learned to solder and use a drill and Dremel.</p><p class="sm">In Grade 12, I programmed an Arduino Uno with an HC-05 Bluetooth module. I then made an app in MIT App Inventor to control it remotely.</p></div>
-  <div class="card"><div class="ph"><span>robot 2 photo</span></div><h3>Robot 2</h3><p class="sm">FIRST Tech Challenge (FTC) Robotics was the highlight of my Grade 9 year. I learned important skills such as teamwork, robot programming, robot building, media relations, and more. In my FTC team, we successfully built a robot that was prepared for the challenge that year, including autonomous programming.</p></div>
+  <div class="card"><div class="ph"><span>robot 1 photo</span></div><h3>Robot 1</h3><p class="sm">In Grade 10, I built an autonomous robot from scratch, wiring its motor, circuits and lights.</p><p class="sm">In Grade 12, I programmed an Arduino Uno with a Bluetooth module. A mobile app I built in MIT App Inventor then controlled it remotely.</p></div>
+  <div class="card"><div class="ph"><span>robot 2 photo</span></div><h3>Robot 2</h3><p class="sm">In Grade 9, I joined a FIRST Tech Challenge (FTC) robotics team. I learned teamwork, robot programming and robot building. We built a robot for that year's challenge, including autonomous programming.</p></div>
  </section>
 </div>
 </main>
