@@ -58,6 +58,9 @@ ul{margin:6px 0 0;padding-left:1.1em}li{margin-bottom:3px}
 .tg{font:inherit;font-family:'Source Serif 4',serif;font-size:1.4rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 2px}
 .tg .on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;font-weight:600}
 .tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.train-hint{position:fixed;z-index:8;pointer-events:none;opacity:0;transition:opacity .6s ease,transform .6s ease;transform:translateY(4px) rotate(-1.5deg);font-family:'Source Serif 4',serif;font-style:italic;font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:255px 18px 230px 16px/18px 230px 16px 255px;padding:3px 12px;white-space:nowrap}
+.train-hint.on{opacity:1;transform:translateY(0) rotate(-1.5deg)}
+@media (prefers-reduced-motion: reduce){.train-hint{transition:none}}
 .tg.icon-btn{border:0;padding:4px;line-height:0;display:inline-flex;align-items:center}
 .tg.icon-btn svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#pencil)}
 .q{margin-top:10px;font-style:italic}
@@ -545,6 +548,49 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  window.addEventListener('load',update);
  if(window.ResizeObserver)new ResizeObserver(update).observe(wrap);
  update();
+})();
+</script>
+<script>
+/* Hint next to the train: "try dragging me!". Shown after a third of the page, only while the train is still.
+   Stops after three shows, or once the train has been dragged. */
+(function(){
+ var train=document.getElementById('train'),home=document.getElementById('home');
+ if(!train||!home)return;
+ var K_DRAG='trainDragged',K_SHOWS='trainHintShows',MAX_SHOWS=3,SHOW_MS=5000,STILL_POLLS=4;
+ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function shows(){return parseInt(get(K_SHOWS)||'0',10)||0}
+ function finished(){return get(K_DRAG)==='1'||shows()>=MAX_SHOWS}
+ var hint=document.createElement('div');
+ hint.className='train-hint';hint.setAttribute('role','status');hint.textContent='try dragging me!';
+ document.body.appendChild(hint);
+ var shown=false,hideT=0,lastTop=null,still=0;
+ function place(r){
+  hint.style.left=Math.max(4,r.left-hint.offsetWidth-10)+'px';
+  hint.style.top=(r.top+r.height/2-hint.offsetHeight/2)+'px';
+ }
+ function hide(){shown=false;clearTimeout(hideT);hint.classList.remove('on')}
+ function show(r){
+  shown=true;put(K_SHOWS,String(shows()+1));
+  place(r);hint.classList.add('on');
+  clearTimeout(hideT);hideT=setTimeout(hide,SHOW_MS);
+ }
+ function tick(){
+  if(finished()){hide();return}
+  var r=train.getBoundingClientRect();
+  var visible=!home.hidden&&r.height>0&&r.width>0;
+  if(!visible){hide();still=0;lastTop=null;return}
+  var moving=lastTop!==null&&Math.abs(r.top-lastTop)>0.5;
+  lastTop=r.top;
+  if(moving){still=0;if(shown)hide();return}
+  still++;
+  if(shown){place(r);return}
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  var far=max>0&&window.pageYOffset>=max/3;
+  if(far&&still>=STILL_POLLS)show(r);
+ }
+ train.addEventListener('pointerdown',function(){put(K_DRAG,'1');hide()});
+ setInterval(tick,250);
 })();
 </script>
 </body>
