@@ -52,6 +52,8 @@ ul{margin:6px 0 0;padding-left:1.1em}li{margin-bottom:3px}
 .edu-list{list-style:none;padding:0;margin:8px 0 0}.edu-list li{margin-bottom:2px}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph.has{padding:0;background:none}
+.photo.has,.rec .ph.has{border-radius:22px;overflow:hidden}
+.photo.has::before,.rec .ph.has::before{display:none}
 .tg{font:inherit;font-family:'Fraunces',serif;font-size:1.05rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 2px}
 .tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .q{margin-top:10px;font-style:italic}
@@ -91,7 +93,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <!-- EDIT HERE: one card per topic. Change the title, paragraph and italic question. Copy a whole <div class="card">...</div> line to add another. -->
   <div class="g" style="--min:420px">
    <div class="card"><h3>Optimization &amp; Transportation</h3><p class="sm">How AI, models and machine learning can optimize transportation at the most granular details to improve high-level metrics like customer satisfaction, reliability and speed.</p><p class="sm soft q"><em>How precise can we quantify and model data, and how does this improve the more qualitative experience of transportation?</em></p></div>
-   <div class="card"><h3>Housing Economics &amp; Policy</h3><p class="sm">I’ve been trying to understand the overlapping forces behind Ontario’s housing costs: restricted supply, sticky land values, development charges, and presale financing risk. The deeper I dig into ideas like cutting fees, taxing land, or changing how projects get financed, the more each one opens up new questions about how the whole system fits together. It also makes me wonder if pushing investors out fixes the cause or just the symptom, and how much we should rely on market vs non-market housing.</p><p class="sm soft q"><em>What are truly the ‘best’ systemic solutions to the housing crisis?</em></p></div>
+   <div class="card"><h3>Housing Economics &amp; Policy</h3><p class="sm">I’ve been trying to understand the overlapping forces behind Ontario’s housing costs: restricted supply, sticky land values, development charges, and presale financing risk. Each has its own caveats hiding how exactly the whole system fits together and what is the most fundamental throttle on housing. It becomes difficult to assess how successful solutions like curbing investors and building more market housing may be.</p><p class="sm soft q"><em>What are truly the ‘best’ systemic solutions to the housing crisis?</em></p></div>
    <div class="card"><h3>Vision Zero &amp; Pedestrian Comfort</h3><p class="sm">This is just an example, but picture a 4-way intersection with 2 bus routes crossing. Here, planners may use intuition to take into account how valuable it is to place one stop on the near-side and one on the far-side to enable easy transfers. However, I wonder if tools can help expose all the many factors that go into this to enable more data-driven decisions. Or consider the length of a crosswalk vs the cost of a median, and similar small scenarios at every intersection.</p><p class="sm soft q"><em>Can we or even should we ensure that planners or engineers are making these decisions fully justified?</em></p></div>
    <div class="card"><h3>Data-driven Decisions &amp; Transparency</h3><p class="sm">I am interested in the trade-offs between expert/planning judgement, political judgment and public input. I want to examine where it is most appropriate to use data to make those trade-offs more transparent, so the reasons behind a decision can be questioned while still leaving room for a planner’s intuition.</p><p class="sm soft q"><em>How many decisions should be quantified and weighted?</em></p></div>
   </div>
@@ -100,7 +102,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <section>
   <h2>Projects</h2>
   <div class="g proj" style="--min:400px">
-   <div class="card"><div class="ph has" style="--r:16/8"><img src="img/ttc-graph.jpg" alt="Time-distance plot of streetcar trips against the published schedule" width="1200" height="1078"></div>
+   <div class="card"><div class="ph has" style="--r:16/8"><img src="img/ttc-graph.jpg" alt="Time-distance plot of streetcar trips against the published schedule" width="1166" height="583"></div>
     <span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">KeplerGL</span><span class="pill">Python</span>
     <h3>TTC ScheduleWatch</h3>
     <p class="soft">A stop-level schedule adherence and equity tool built on AVL and GTFS data. It shows where delays start, which times of day and neighbourhoods carry the largest gaps, and where the schedule itself may need recalibrating.</p>
@@ -126,13 +128,13 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <section>
   <h2>Leadership &amp; education</h2>
   <div class="g" style="--min:300px">
+   <div class="card"><p class="soft sm">Sept 2025 – present</p><h3>Co-President</h3><p class="soft sm">UW Planning Students’ Association</p>
+    <p>Connecting with organizations and companies to create professional development for planning students.</p>
+    <p class="sm soft">I started in September 2025 as Events Coordinator, running 15 social events, before becoming Co-President.</p>
+    <span class="pill">professional development</span><span class="pill">partnerships</span></div>
    <div class="card"><p class="soft sm">Sept 2025 – present</p><h3>Director of Outreach</h3><p class="soft sm">ITE University of Waterloo Student Chapter</p>
     <p>Built a new outreach strategy that brought in over $6,000 in sponsorships, plus a database of industry contacts.</p>
     <span class="pill">sponsorship</span><span class="pill">outreach</span></div>
-   <div class="card"><p class="soft sm">Winter 2027 – present</p><h3>Co-President</h3><p class="soft sm">UW Planning Students’ Association</p>
-    <p>Connecting with organizations and companies to create professional development for planning students.</p>
-    <p class="sm soft">Before this, I was the association’s Events Coordinator, running about nine social events.</p>
-    <span class="pill">professional development</span><span class="pill">partnerships</span></div>
    <div class="card"><p class="soft sm">Expected June 2030</p><h3>Honours Planning (Co-op), B.E.S.</h3><p class="soft sm">University of Waterloo</p>
     <div class="gpa"><b>3.98</b><span class="soft sm">GPA / 4.0</span></div>
     <ul class="edu-list sm"><li>GIS diploma</li><li>Urban Economics &amp; Finance minor</li><li>Land use, transportation &amp; infrastructure</li></ul>
@@ -146,7 +148,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <div class="g" style="--min:300px">
    <div class="card"><p class="soft sm">Sept 2023 – Aug 2025</p><h3>Page</h3><p class="soft sm">Toronto Public Library, North York Central</p>
     <ul class="sm"><li>Classified and sorted materials in time-sensitive, collaborative settings.</li><li>Collected quarterly usage data on materials and programs.</li><li>Audited the collection and automated sorter, resolving errors.</li></ul></div>
-   <div class="card"><p class="soft sm">Part-time contract</p><h3>Events Coordinator</h3><p class="soft sm">Yonge + St. Clair BIA</p><p class="sm soft">Details to be added.</p></div>
+   <div class="card"><p class="soft sm">Part-time contract</p><h3>Events Coordinator</h3><p class="soft sm">Yonge + St. Clair BIA</p><p class="sm soft">Supported a community festival to help foster the local community.</p></div>
    <div class="card"><p class="soft sm">Sept 2023 – Jan 2025</p><h3>Queue Manager</h3><p class="soft sm">NeighbourLink North York</p><p class="sm">Managed queues and handled donations at fundraising events.</p></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>Publications</h3><p class="sm">TD2026 Technical Report: TTC ScheduleWatch, covering methods, results, limitations and conclusions.</p><a class="btn" href="https://github.com/neil-simmons/TTC-ScheduleWatch/blob/main/Technical%20Report.pdf" target="_blank" rel="noopener">read the technical report →</a></div>
