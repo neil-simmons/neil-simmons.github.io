@@ -66,7 +66,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .poster-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
 .screens{display:flex;flex-direction:column;gap:14px}.screens .shot-card{flex:1 1 0;min-height:0;display:flex}.screens .shot{flex:1 1 0;min-height:0;display:flex}.screens .shot img{width:100%;height:100%;min-height:0;object-fit:contain}.screens .btn{align-self:flex-start}
 .shot{cursor:zoom-in}
-.poster{height:90vh;min-height:560px}.poster object{display:block;width:100%;height:100%}.shot-card{padding:4px}.sketch-link{position:relative;padding:6px 22px;margin-top:0}.sketch-link::before{content:"";position:absolute;inset:0;border:1.5px solid var(--line);border-radius:999px;filter:url(#pencil);pointer-events:none}.exp-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}@media (max-width:900px){.exp-grid{grid-template-columns:1fr}}
+.poster{height:90vh;min-height:560px}.poster object{display:block;width:100%;height:100%}.shot-card{padding:4px}.sketch-link{position:relative;padding:6px 22px;margin-top:0}.sketch-link .sk{position:absolute;left:-10px;top:-6px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#pencil)}.exp-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}@media (max-width:900px){.exp-grid{grid-template-columns:1fr}}
 @media (max-width:700px){.poster-layout{grid-template-columns:1fr}.poster{order:-1;height:70vh;min-height:0}.screens .shot-card{flex:none}.screens .shot img{height:auto}}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:104px}}
@@ -223,7 +223,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, 2026</li><li>Recognized by the Future Cities Institute</li></ul></div>
  </section>
      <section><h2>Screens</h2>
-  <p style="margin:0 0 14px"><a class="btn sketch-link" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener">Open the TTC ScheduleWatch website →</a></p>
+  <p style="margin:0 0 14px"><a class="btn sketch-link" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener"><svg class="sk" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10,30 C8,12 52,2 104,4 C158,6 196,18 192,34 C188,52 140,59 96,57 C50,55 6,46 10,28 C12,18 40,10 78,8"/></svg>Open the TTC ScheduleWatch website →</a></p>
   <div class="poster-layout">
    <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
    <div class="screens">
