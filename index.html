@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,340;9..144,440&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--paper:#F8F8F5;--ink:#2C2C29;--soft:#6B6B65;--dot:#D3D3CC;--line:#8A8A83;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -34,7 +35,7 @@ nav a{font-family:'Fraunces',serif;text-decoration:none;font-size:1.05rem}
 nav a:hover,nav a.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(var(--min,220px),100%),1fr))}
 .card{position:relative;padding:16px;background:var(--paper)}
-.card::before,.ph::before,.gpa::before{content:"";position:absolute;inset:-3px;pointer-events:none;filter:url(#pencil);background:linear-gradient(var(--line),var(--line)) left 0 top 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 0 bottom 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 3px top 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) right 3px top 0/1px 100% no-repeat}
+.card::before,.ph::before{content:"";position:absolute;inset:-3px;pointer-events:none;filter:url(#pencil);background:linear-gradient(var(--line),var(--line)) left 0 top 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 0 bottom 3px/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) left 3px top 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) right 3px top 0/1px 100% no-repeat}
 .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--r,4/3);position:relative;
  background:repeating-linear-gradient(135deg,var(--dot) 0 1px,transparent 1px 10px);margin-bottom:12px;text-align:center;padding:6px}
 .ph span{font-family:'Instrument Sans',sans-serif;font-size:.75rem;color:var(--soft);background:var(--paper);padding:0 6px}
@@ -42,19 +43,25 @@ nav a:hover,nav a.on{text-decoration:underline;text-decoration-thickness:1px;tex
 .btn{display:inline-block;margin-top:10px;font-family:'Fraunces',serif;font-size:1.05rem}
 ul{margin:6px 0 0;padding-left:1.1em}li{margin-bottom:3px}
 .hero-row{display:flex;gap:22px;align-items:center;margin-top:18px}
-.photo{width:150px;flex:none;margin:0;aspect-ratio:1}
+.photo{width:170px;flex:none;margin:0;aspect-ratio:1}
 .statement{font-family:'Fraunces',serif;font-weight:340;font-size:clamp(1.1rem,2.2vw,1.45rem);line-height:1.4;max-width:640px}
 .rec{display:flex;gap:14px;align-items:center}
-.rec .ph{width:84px;flex:none;aspect-ratio:1;margin:0}
-.gpa{position:relative;display:inline-block;font-family:'Fraunces',serif;font-weight:440;font-size:1.9rem;padding:0 12px;margin:6px 8px 6px 0}
-.gpa svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
+.rec .ph{width:100px;flex:none;aspect-ratio:1;margin:0}
+.gpa{display:flex;align-items:baseline;gap:8px;margin:10px 0 8px;padding-top:10px;border-top:1px dashed var(--line)}
+.gpa b{font-family:'Fraunces',serif;font-weight:440;font-size:2.1rem;line-height:1}
+.edu-list{list-style:none;padding:0;margin:8px 0 0}.edu-list li{margin-bottom:2px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph.has{padding:0;background:none}
+.tg{font:inherit;font-family:'Fraunces',serif;font-size:1.05rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0 2px}
+.tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.q{margin-top:10px;font-style:italic}
 footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .back{display:inline-block;margin-bottom:14px;font-family:'Fraunces',serif}
 .two{grid-template-columns:2fr 1fr}
 .curious .ph{aspect-ratio:2/1!important}.curious h3{font-size:1rem}
 .proj .ph{aspect-ratio:16/9!important}.proj h3{font-size:1.7rem}.proj .card{padding:22px}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
-@media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:64px}}
+@media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:76px}}
 </style>
 </head>
 <body>
@@ -65,6 +72,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <a href="#ttc" data-v="ttc">TTC ScheduleWatch</a>
  <a href="#project-2" data-v="project-2">project 02</a>
  <a href="#robotics" data-v="robotics">robotics</a>
+ <button class="tg" id="tg" type="button" aria-label="Switch between light and dark mode">dark</button>
 </nav>
 
 <main>
@@ -73,8 +81,8 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <h1>Neil Simmons</h1>
   <p class="soft" style="margin-top:12px">Honours Planning (Co-op), University of Waterloo · Toronto</p>
   <div class="hero-row">
-   <div class="ph photo"><span>photo of Neil</span></div>
-   <p class="statement">“I like planning at two scales: the region and the bus stop. Big systems decide a lot, but small details, like where a stop sits or how a crossing feels, decide whether a place works for the people using it.”</p>
+   <div class="ph photo has"><img src="img/neil.jpg" alt="Portrait of Neil Simmons smiling" width="500" height="500"></div>
+   <p class="statement">“Planning operates at multiple scales, from the region housing system down to the tree shading a bus stop. I am keenly interested in understanding how optimizations at the smallest scales of our cities can influence the system trajectory, improving quality-of-life at a person’s every step.”</p>
   </div>
  </header>
 
@@ -82,25 +90,25 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <h2>Things I’m curious about</h2>
   <!-- EDIT HERE: one card per topic. Change the title, paragraph and italic question. Copy a whole <div class="card">...</div> line to add another. -->
   <div class="g" style="--min:420px">
-   <div class="card"><h3>Why transit runs late, stop by stop</h3><p class="sm">My streetcar work started with a simple question: why does a ride take as long as it does? Comparing stop spacing across about eight cities, then mapping where Toronto’s streetcars slow down, pushed me to look at reliability one stop at a time instead of only line by line. I like that the answer is sitting in public data, if you are patient enough to dig it out.</p><p class="sm soft" style="margin-top:10px"><em>Where, exactly, does the delay start?</em></p></div>
-   <div class="card"><h3>The small decisions at an intersection</h3><p class="sm">Where a bus stop sits relative to a signal decides how far someone walks to transfer and whether they cross a street against the light. Those choices feel tiny on a plan and huge to the person standing there. I want to learn how real transfer data could be used to choose the best stop layout at a busy intersection automatically, so the details get the same care as the big picture.</p><p class="sm soft" style="margin-top:10px"><em>What would it take to get every stop placement right?</em></p></div>
-   <div class="card"><h3>Where a city can add homes</h3><p class="sm">I have been sketching a parcel-by-parcel look at where Toronto could add density, weighing how much floor area a lot can hold, how much tree canopy would be lost, and how close it is to transit. Zoning maps can feel abstract, so I like turning them into something you can click on and argue about.</p><p class="sm soft" style="margin-top:10px"><em>Which blocks could take more homes without losing what makes them good?</em></p></div>
-   <div class="card"><h3>Streets that belong to the people on them</h3><p class="sm">How can a neighbourhood keep through-traffic off its interior streets without cutting off the people who live there? I have been designing a tool where you choose the entrances and exits, then it checks that no cut-through routes sneak in. I am still working out who it is for, and I find that part as interesting as the maths.</p><p class="sm soft" style="margin-top:10px"><em>Who is a street really for?</em></p></div>
+   <div class="card"><h3>Optimization &amp; Transportation</h3><p class="sm">How AI, models and machine learning can optimize transportation at the most granular details to improve high-level metrics like customer satisfaction, reliability and speed.</p><p class="sm soft q"><em>How precise can we quantify and model data, and how does this improve the more qualitative experience of transportation?</em></p></div>
+   <div class="card"><h3>Housing Economics &amp; Policy</h3><p class="sm">I’ve been trying to understand the overlapping forces behind Ontario’s housing costs: restricted supply, sticky land values, development charges, and presale financing risk. The deeper I dig into ideas like cutting fees, taxing land, or changing how projects get financed, the more each one opens up new questions about how the whole system fits together. It also makes me wonder if pushing investors out fixes the cause or just the symptom, and how much we should rely on market vs non-market housing.</p><p class="sm soft q"><em>What are truly the ‘best’ systemic solutions to the housing crisis?</em></p></div>
+   <div class="card"><h3>Vision Zero &amp; Pedestrian Comfort</h3><p class="sm">This is just an example, but picture a 4-way intersection with 2 bus routes crossing. Here, planners may use intuition to take into account how valuable it is to place one stop on the near-side and one on the far-side to enable easy transfers. However, I wonder if tools can help expose all the many factors that go into this to enable more data-driven decisions. Or consider the length of a crosswalk vs the cost of a median, and similar small scenarios at every intersection.</p><p class="sm soft q"><em>Can we or even should we ensure that planners or engineers are making these decisions fully justified?</em></p></div>
+   <div class="card"><h3>Data-driven Decisions &amp; Transparency</h3><p class="sm">I am interested in the trade-offs between expert/planning judgement, political judgment and public input. I want to examine where it is most appropriate to use data to make those trade-offs more transparent, so the reasons behind a decision can be questioned while still leaving room for a planner’s intuition.</p><p class="sm soft q"><em>How many decisions should be quantified and weighted?</em></p></div>
   </div>
  </section>
 
  <section>
   <h2>Projects</h2>
   <div class="g proj" style="--min:400px">
-   <div class="card"><div class="ph" style="--r:16/8"><span>TTC ScheduleWatch — preview</span></div>
-    <span class="pill">1st place · TransitData Challenge 2026</span>
+   <div class="card"><div class="ph has" style="--r:16/8"><img src="img/ttc-graph.jpg" alt="Time-distance plot of streetcar trips against the published schedule" width="1200" height="1078"></div>
+    <span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">KeplerGL</span><span class="pill">Python</span>
     <h3>TTC ScheduleWatch</h3>
-    <p class="soft">A stop-level schedule adherence and equity tool built on AVL and GTFS data, turning transit performance into plain-language insight.</p>
+    <p class="soft">A stop-level schedule adherence and equity tool built on AVL and GTFS data. It shows where delays start, which times of day and neighbourhoods carry the largest gaps, and where the schedule itself may need recalibrating.</p>
     <a class="btn" href="#ttc">open project →</a></div>
    <div class="card"><div class="ph" style="--r:16/8"><span>Project 02 — image</span></div>
     <span class="pill">coming soon</span>
     <h3>Project 02</h3>
-    <p class="soft">A short description goes here once the project is ready.</p>
+    <p class="soft">A design tool for calming traffic on residential street networks. You mark a neighbourhood’s entrances and exits, and the tool generates layouts of interventions and one-way streets. It develops multiple ideal scenarios, each with its own trade-offs.</p>
     <a class="btn" href="#project-2">open project →</a></div>
   </div>
  </section>
@@ -108,10 +116,10 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <section>
   <h2>Recognition</h2>
   <div class="g" style="--min:420px">
-   <div class="card rec"><div class="ph"><span>image</span></div><div><h3>1st place, TransitData Challenge</h3><p class="soft sm">2026 · Won for TTC ScheduleWatch and presented at the TransitData Conference.</p></div></div>
-   <div class="card rec"><div class="ph"><span>image</span></div><div><h3>Mpact poster presentation</h3><p class="soft sm">Sept 2026 · Mpact Transit + Community Conference.</p></div></div>
-   <div class="card rec"><div class="ph"><span>image</span></div><div><h3>Governor General’s Academic Award</h3><p class="soft sm">2025 · Highest average at Brebeuf College High School, Grades 11 and 12.</p></div></div>
-   <div class="card rec"><div class="ph"><span>image</span></div><div><h3>Brebeuf STEM Award</h3><p class="soft sm">2025 · Most dedication to the STEM program.</p></div></div>
+   <div class="card rec"><div class="ph has"><img src="img/award.jpg" alt="Neil holding the first place award at the TransitData Challenge" width="400" height="400" loading="lazy"></div><div><h3>1st place, TransitData Challenge</h3><p class="soft sm">2026 · Won for TTC ScheduleWatch and presented at the TransitData Conference.</p></div></div>
+   <div class="card rec"><div class="ph has"><img src="img/mpact.jpg" alt="Neil presenting the TTC ScheduleWatch poster" width="400" height="400" loading="lazy"></div><div><h3>Mpact poster presentation</h3><p class="soft sm">Sept 2026 · Mpact Transit + Community Conference.</p></div></div>
+   <div class="card rec"><div class="ph has"><img src="img/gg.jpg" alt="Neil receiving the Governor General’s Academic Award" width="400" height="400" loading="lazy"></div><div><h3>Governor General’s Academic Award</h3><p class="soft sm">2025 · Highest average at Brebeuf College High School, Grades 11 and 12.</p></div></div>
+   <div class="card rec"><div class="ph has"><img src="img/stem.jpg" alt="Neil receiving the Brebeuf STEM Award" width="400" height="400" loading="lazy"></div><div><h3>Brebeuf STEM Award</h3><p class="soft sm">2025 · Most dedication to the STEM program.</p></div></div>
   </div>
  </section>
 
@@ -121,14 +129,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
    <div class="card"><p class="soft sm">Sept 2025 – present</p><h3>Director of Outreach</h3><p class="soft sm">ITE University of Waterloo Student Chapter</p>
     <p>Built a new outreach strategy that brought in over $6,000 in sponsorships, plus a database of industry contacts.</p>
     <span class="pill">sponsorship</span><span class="pill">outreach</span></div>
-   <div class="card"><p class="soft sm">Sept 2025 – present</p><h3>Incoming Co-President</h3><p class="soft sm">UW Planning Students’ Association</p>
-    <p>Led about nine professional and student events as Current Events Coordinator. Co-Presidency begins Winter 2027.</p>
-    <span class="pill">events</span><span class="pill">team leadership</span></div>
+   <div class="card"><p class="soft sm">Winter 2027 – present</p><h3>Co-President</h3><p class="soft sm">UW Planning Students’ Association</p>
+    <p>Connecting with organizations and companies to create professional development for planning students.</p>
+    <p class="sm soft">Before this, I was the association’s Events Coordinator, running about nine social events.</p>
+    <span class="pill">professional development</span><span class="pill">partnerships</span></div>
    <div class="card"><p class="soft sm">Expected June 2030</p><h3>Honours Planning (Co-op), B.E.S.</h3><p class="soft sm">University of Waterloo</p>
-    <span class="gpa">3.98</span><span class="soft sm">GPA / 4.0</span>
-    <p class="sm">GIS diploma · Urban Economics &amp; Finance minor · Land use, transportation &amp; infrastructure</p>
-    <p class="sm soft">AP Calculus AB: 5 · AP Computer Science AB: 5</p>
-    <span class="pill">ArcGIS</span><span class="pill">KeplerGL</span><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Excel</span><span class="pill">Adobe</span></div>
+    <div class="gpa"><b>3.98</b><span class="soft sm">GPA / 4.0</span></div>
+    <ul class="edu-list sm"><li>GIS diploma</li><li>Urban Economics &amp; Finance minor</li><li>Land use, transportation &amp; infrastructure</li></ul>
+    <p class="sm soft" style="margin-top:8px">AP Calculus AB: 5 · AP Computer Science AB: 5</p>
+    <span class="pill">ArcGIS</span><span class="pill">Excel</span><span class="pill">Adobe</span></div>
   </div>
  </section>
 
@@ -140,15 +149,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
    <div class="card"><p class="soft sm">Part-time contract</p><h3>Events Coordinator</h3><p class="soft sm">Yonge + St. Clair BIA</p><p class="sm soft">Details to be added.</p></div>
    <div class="card"><p class="soft sm">Sept 2023 – Jan 2025</p><h3>Queue Manager</h3><p class="soft sm">NeighbourLink North York</p><p class="sm">Managed queues and handled donations at fundraising events.</p></div>
   </div>
-  <div class="card" style="margin-top:18px"><h3>Publications</h3><p class="sm">TD2026 Technical Report: TTC ScheduleWatch, covering methods, results, limitations and conclusions. <span class="soft">Link coming soon.</span></p></div>
+  <div class="card" style="margin-top:18px"><h3>Publications</h3><p class="sm">TD2026 Technical Report: TTC ScheduleWatch, covering methods, results, limitations and conclusions.</p><a class="btn" href="https://github.com/neil-simmons/TTC-ScheduleWatch/blob/main/Technical%20Report.pdf" target="_blank" rel="noopener">read the technical report →</a></div>
  </section>
 </div>
 
 <div class="view" id="ttc" hidden>
  <a class="back" href="#home">← home</a><br>
  <h1>TTC ScheduleWatch</h1>
- <p class="soft" style="margin-top:12px">Stop-level schedule adherence and equity context for the Toronto Transit Commission.</p>
- <p style="margin-top:10px"><span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">python</span><span class="pill">GTFS / AVL</span><span class="pill">KeplerGL</span><span class="pill">streamlit</span></p>
+ <p class="soft" style="margin-top:12px">A stop-level schedule adherence and equity tool built on AVL and GTFS data. It shows where delays start, which times of day and neighbourhoods carry the largest gaps, and where the schedule itself may need recalibrating.</p>
+ <p style="margin-top:10px"><span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">Python</span><span class="pill">GTFS / AVL</span><span class="pill">KeplerGL</span><span class="pill">streamlit</span></p>
  <section class="g two">
   <div class="card"><h3>Overview</h3><p>ScheduleWatch grew out of the Toronto Streetcar Study, where I compared stop spacing across about eight cities and built time-distance plots and speed heatmaps of streetcar trips.</p><p>It compares automatic vehicle location data against scheduled GTFS trips to show where and when reliability breaks down, then explains it in plain language for riders and planners.</p></div>
   <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, Sept 2026</li></ul></div>
@@ -165,13 +174,14 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
    <div class="card"><h3>Schedule recalibration</h3><p class="sm soft">Compares observed running times with the published schedule.</p></div>
    <div class="card"><h3>Temporal patterns</h3><p class="sm soft">Shows adherence by time of day and day of week.</p></div>
   </div></section>
- <p style="margin-top:24px" class="soft sm">Live demo and technical report links coming soon.</p>
+ <p style="margin-top:24px"><a class="btn" href="https://github.com/neil-simmons/TTC-ScheduleWatch/blob/main/Technical%20Report.pdf" target="_blank" rel="noopener">read the technical report →</a></p>
+ <p class="soft sm">Live demo link coming soon.</p>
 </div>
 
 <div class="view" id="project-2" hidden>
  <a class="back" href="#home">← home</a><br>
  <h1>Project 02</h1>
- <p class="soft" style="margin-top:12px">This page is ready for content.</p>
+ <p class="soft" style="margin-top:12px">A design tool for calming traffic on residential street networks. You mark a neighbourhood’s entrances and exits, and the tool generates layouts of interventions and one-way streets. It develops multiple ideal scenarios, each with its own trade-offs.</p>
  <section><div class="ph" style="--r:21/9"><span>hero image</span></div>
   <div class="g" style="--min:300px"><div class="card"><h3>Overview</h3><p class="soft sm">What it is, the problem it addresses, and your role.</p></div><div class="card"><h3>Details</h3><p class="soft sm">Tools, timeline and outcomes.</p></div></div></section>
 </div>
@@ -199,6 +209,11 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   document.title=titles[h];window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',route);route();
+ var root=document.documentElement,tg=document.getElementById('tg'),mq=window.matchMedia('(prefers-color-scheme: dark)');
+ function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
+ function label(){tg.textContent=isDark()?'light':'dark'}
+ tg.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
+ label();
 })();
 </script>
 </body>
