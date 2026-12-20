@@ -63,10 +63,10 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .two{grid-template-columns:2fr 1fr}
 .curious .ph{aspect-ratio:2/1!important}
 .proj .ph{aspect-ratio:16/9!important}.proj h3{font-size:1.4rem}.proj .card{padding:22px}
-.poster-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:stretch}
+.poster-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
 .screens{display:flex;flex-direction:column;gap:14px}.screens .shot-card{flex:1 1 0;min-height:0;display:flex}.screens .shot{flex:1 1 0;min-height:0;display:flex}.screens .shot img{width:100%;height:100%;min-height:0;object-fit:contain}.screens .btn{align-self:flex-start}
 .shot{cursor:zoom-in}
-.poster{height:90vh;min-height:560px}.poster object{display:block;width:100%;height:100%}.shot-card{padding:12px}
+.poster{height:90vh;min-height:560px}.poster object{display:block;width:100%;height:100%}.shot-card{padding:4px}
 @media (max-width:700px){.poster-layout{grid-template-columns:1fr}.poster{order:-1;height:70vh;min-height:0}.screens .shot-card{flex:none}.screens .shot img{height:auto}}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.hero-row{flex-direction:column;align-items:flex-start}.rec .ph{width:104px}}
@@ -222,16 +222,16 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <div class="card"><h3>Overview</h3><p>TTC ScheduleWatch is an open-data analysis and visualization tool that reconstructs the stop-level schedule adherence of the TTC's streetcar network using publicly available AVL and GTFS data. The TTC publishes system-level on-time performance figures measured only at route terminals, aggregating away the spatial and temporal structure that would make delay information actionable for planners, advocates, and riders. This project addresses that gap directly and suggests optimization fixes for the network.</p></div>
   <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, 2026</li><li>Recognized by the Future Cities Institute</li></ul></div>
  </section>
-    <section><h2>Screens</h2>
+     <section><h2>Screens</h2>
+  <p style="margin:0 0 14px"><a class="btn" style="font-size:1.8rem;font-weight:600" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener">Open the TTC ScheduleWatch website →</a></p>
   <div class="poster-layout">
+   <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
    <div class="screens">
     <div class="card shot-card"><a class="shot" href="img/screen-delay.png" target="_blank" rel="noopener"><img src="img/screen-delay.png" alt="Per-trip mean delay against departure hour" loading="lazy"></a></div>
     <div class="card shot-card"><a class="shot" href="img/screen-ridge.png" target="_blank" rel="noopener"><img src="img/screen-ridge.png" alt="Route 512 East stop-by-stop reliability and scheduled time" loading="lazy"></a></div>
     <div class="card shot-card"><a class="shot" href="img/screen-heatmap.png" target="_blank" rel="noopener"><img src="img/screen-heatmap.png" alt="Median deviation by stop and time of day" loading="lazy"></a></div>
     <div class="card shot-card"><a class="shot" href="img/screen-daily.png" target="_blank" rel="noopener"><img src="img/screen-daily.png" alt="Daily median deviation over the analysis period" loading="lazy"></a></div>
-    <p style="margin-top:6px"><a class="btn" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener">open the TTC ScheduleWatch website →</a></p>
    </div>
-   <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
   </div>
  </section>
  <section><h2>What it does</h2>
@@ -257,8 +257,8 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <h1>Robotics</h1>
  <p class="soft" style="margin-top:12px">Two robot builds from high school.</p>
  <section class="g" style="--min:340px">
-  <div class="card"><div class="ph"><span>robot 1 photo</span></div><h3>Robot 1</h3><p class="sm">In Grade 10, I built an autonomous robot from scratch, wiring its motor, circuits and lights.</p><p class="sm">In Grade 12, I programmed an Arduino Uno with a Bluetooth module. A mobile app I built in MIT App Inventor then controlled it remotely.</p></div>
-  <div class="card"><div class="ph"><span>robot 2 photo</span></div><h3>Robot 2</h3><p class="sm">In Grade 9, I joined a FIRST Tech Challenge (FTC) robotics team. I learned teamwork, robot programming and robot building. We built a robot for that year's challenge, including autonomous programming.</p></div>
+  <div class="card"><div class="ph has"><img src="img/robot-1.png" alt="Robot 1, a small two-wheeled box robot with a motor, circuit boards and a battery pack" loading="lazy"></div><h3>Robot 1</h3><p class="sm">In Grade 10, I built an autonomous robot from scratch, wiring its motor, circuits and lights. In Grade 12, I programmed an Arduino Uno with a Bluetooth module. A mobile app I built in MIT App Inventor then controlled it remotely.</p></div>
+  <div class="card"><div class="ph has"><img src="img/robot-2.png" alt="Robot 2, an aluminum competition robot with wheels and a mechanism arm" loading="lazy"></div><h3>Robot 2</h3><p class="sm">In Grade 9, I joined a FIRST Tech Challenge (FTC) robotics team. I learned teamwork, robot programming and robot building. We built a robot for that year's challenge, including autonomous programming.</p></div>
  </section>
 </div>
 </main>
