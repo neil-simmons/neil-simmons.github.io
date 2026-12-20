@@ -14,7 +14,7 @@
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1B1B1A;--ink:#DCDCD6;--soft:#A3A39B;--dot:#333331;--line:#74746E}}
 :root[data-theme="dark"]{--paper:#1B1B1A;--ink:#DCDCD6;--soft:#A3A39B;--dot:#333331;--line:#74746E}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-gutter:stable}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-width:none}html::-webkit-scrollbar{display:none}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Source Sans 3',sans-serif}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.11;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
