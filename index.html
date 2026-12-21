@@ -580,7 +580,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   var r=train.getBoundingClientRect();
   var visible=!home.hidden&&r.height>0&&r.width>0;
   if(!visible){hide();still=0;lastTop=null;return}
-  var moving=lastTop!==null&&Math.abs(r.top-lastTop)>0.5;
+  var moving=lastTop!==null&&Math.abs(r.top-lastTop)>3;
   lastTop=r.top;
   if(moving){still=0;if(shown)hide();return}
   still++;
