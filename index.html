@@ -22,7 +22,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opa
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 p{margin:0 0 8px}p:last-child{margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.wrap{max-width:100%;margin:0 auto;padding:0 20px 40px}
+/* wide windows: the column takes whatever the railway does not need (128px each side), between 320px and 1400px */
+@media (min-width:900px){.wrap{width:clamp(320px,calc(100% - 256px),1400px)}}
 .view[hidden]{display:none}
 .hand,h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:500;line-height:1.15;margin:0}
 h1{font-size:clamp(2.4rem,6vw,3.8rem);display:inline-block;--sq:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4,12 C40,4 80,18 120,10 C160,4 200,16 240,9 C260,6 280,12 296,8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
@@ -288,11 +290,13 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 })();
 
 /* Railway + train in the right margin (next to the scrollbar).
-   Shown only on the home view and only when the margin beside the 1100px content column is at least MIN_MARGIN wide.
+   Shown only on the home view and only when the margin beside the content column is at least MIN_MARGIN wide.
+   MIN_MARGIN = 2 x (56px crossing road stubs + 8px padding): the smallest margin that holds the track and its side elements.
+   The content column grows into any width beyond that, up to 1400px.
    The track runs the full height of the page. Scrolling decides where the train WANTS to be; the train has its own
    "engine": it waits a moment, spools up, accelerates, cruises and brakes to a stop at the right spot. */
 (function(){
- var MIN_MARGIN=80,CONTENT=1100,GAUGE=6,TIE=10,
+ var MIN_MARGIN=128,GAUGE=6,TIE=10,
      OFFS=[174,140,106,72,38,0], /* centre of each car behind the engine, same order as the cars in the markup */
      TAIL=188,NOSE=22,PAD=8,
      /* engine tuning (distances in px along the track, time in seconds) */
@@ -485,7 +489,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   },SETTLE);
  }
  function update(){
-  var m=(document.documentElement.clientWidth-CONTENT)/2,was=active,oldL=L;
+  var m=(document.documentElement.clientWidth-wrap.offsetWidth)/2,was=active,oldL=L;
   active=!home.hidden&&m>=MIN_MARGIN;
   svg.style.display=active?'block':'none';
   if(!active)return;
