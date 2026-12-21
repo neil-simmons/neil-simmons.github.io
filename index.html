@@ -89,8 +89,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 #rail .stn{stroke-width:1.8}
 #rail .stn-r{fill:var(--paper)}
 #rail .road{stroke:var(--soft);stroke-width:1.2}
-#rail .boom{stroke-width:3.2}
-#rail .stripe{stroke:var(--paper);stroke-width:3.2;stroke-dasharray:3 3}
+#rail .boom{stroke:var(--ink);stroke-width:4}
 #rail .post{stroke-width:2}
 #rail .hz{stroke:var(--ink);stroke-width:1.1}
 #rail .portal{fill:url(#hatch);stroke-width:1.8;fill-rule:evenodd}
@@ -376,7 +375,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
     st+='<path class="post" d="M'+f1(px)+','+f1(py-18)+'V'+f1(py)+'"/>'+
         '<path d="M'+f1(px-4.5)+','+f1(cy2-4.5)+'L'+f1(px+4.5)+','+f1(cy2+4.5)+'M'+f1(px+4.5)+','+f1(cy2-4.5)+'L'+f1(px-4.5)+','+f1(cy2+4.5)+'" stroke-width="1.6"/>'+
         '<circle class="bd" cx="'+f1(px)+'" cy="'+f1(py)+'" r="2.4"/>';
-    ar+='<g class="gate" data-c="'+ci+'" data-s="'+sd+'"><path class="boom" d="M0,0V16"/><path class="stripe" d="M0,0V16"/></g>';
+    ar+='<g class="gate" data-c="'+ci+'" data-s="'+sd+'"><path class="boom" d="M0,0V16"/></g>';
    });
   });
   /* signals beside the "things I'm curious about" and Recognition headings: lit lamp is solid, unlit is outlined */
