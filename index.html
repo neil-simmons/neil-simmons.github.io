@@ -133,6 +133,7 @@ main img{cursor:zoom-in}
  <g id="track" filter="url(#pencilx)"></g>
  <g id="gates" filter="url(#pencilx)"></g>
  <g id="train">
+  <g class="car"><g transform="rotate(180)"><path class="beam" d="M-3,22L-17,68Q0,76 17,68L3,22Z"/><g filter="url(#pencilx)"><path class="bd" d="M-7,-19H7V13Q7,20 3,22H-3Q-7,20 -7,13Z"/><path class="pp pt" d="M-5,-16.5H5M-5,-13.5H5"/><circle class="fl" cx="0" cy="-7" r="3.3"/><path class="pp pt" d="M0,-9.6V-4.4M-2.6,-7H2.6" style="stroke:var(--ink)"/><rect class="fl" x="-5" y="-1.5" width="10" height="8" rx="1.5"/><path class="fl" d="M-5,9H5L3.6,15.5H-3.6Z"/><rect class="fl lamp" x="-3.4" y="19" width="6.8" height="1.9" rx=".9"/></g></g></g>
   <!-- five passenger carriages (rear first), then the locomotive (local +y points the way the train travels) -->
   <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
   <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
@@ -310,8 +311,8 @@ main img{cursor:zoom-in}
    "engine": it waits a moment, spools up, accelerates, cruises and brakes to a stop at the right spot. */
 (function(){
  var MIN_MARGIN=128,GAUGE=6,TIE=10,
-     OFFS=[174,140,106,72,38,0], /* centre of each car behind the engine, same order as the cars in the markup */
-     TAIL=189,NOSE=22,PAD=8,
+     OFFS=[208,174,140,106,72,38,0], /* centre of each car behind the engine, same order as the cars in the markup */
+     TAIL=230,NOSE=22,PAD=8,
      /* engine tuning (distances in px along the track, time in seconds) */
      VMAX=1500,   /* top speed */
      ACC=520,     /* how hard it can accelerate at full power */
@@ -454,7 +455,7 @@ main img{cursor:zoom-in}
    sid+='<path class="rl" d="'+sideD(-GAUGE)+'"/><path class="rl" d="'+sideD(GAUGE)+'"/>';
    e=P[N];
    sid+='<path class="stop" d="M'+f1(e[0]-GAUGE-6)+','+f1(e[1])+'H'+f1(e[0]+GAUGE+6)+'"/>';
-   var carIn=cars[0].firstElementChild.innerHTML;
+   var carIn=cars[1].firstElementChild.innerHTML;
    [.36,.56,.76].forEach(function(f){
     var kc=Math.round(f*N),pc=P[kc];a=P[kc-1];b=P[kc+1];
     var ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI-90;
