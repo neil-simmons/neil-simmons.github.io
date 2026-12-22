@@ -74,6 +74,12 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 .poster-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch}
 .screens{display:flex;flex-direction:column;gap:14px}.screens .shot-card{flex:1 1 0;min-height:0;display:flex}.screens .shot{flex:1 1 0;min-height:0;display:flex}.screens .shot img{width:100%;height:100%;min-height:0;object-fit:contain}.screens .btn{align-self:flex-start}
 .shot{cursor:zoom-in}
+main img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:3vmin;background:rgba(0,0,0,.85);cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,.5);background:#fff}
+.lb button{position:absolute;top:14px;right:18px;font-family:'Source Serif 4',serif;font-size:1.1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:3px 14px;cursor:pointer}
+.lb button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .poster{height:90vh;min-height:560px}.poster object{display:block;width:100%;height:100%}.shot-card{padding:4px}.sketch-link{position:relative;padding:6px 22px;margin-top:0}.sketch-link .sk{position:absolute;left:-10px;top:-6px;width:calc(100% + 20px);height:calc(100% + 12px);overflow:visible;pointer-events:none;fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#pencil)}.exp-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}@media (max-width:900px){.exp-grid{grid-template-columns:1fr}}
 @media (max-width:700px){.poster-layout{grid-template-columns:1fr}.poster{order:-1;height:70vh;min-height:0}.screens .shot-card{flex:none}.screens .shot img{height:auto}}
 @media (max-width:700px){.two{grid-template-columns:1fr}}
@@ -95,10 +101,15 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 #rail .post{stroke-width:2}
 #rail .hz{stroke:var(--ink);stroke-width:1.1}
 #rail .portal{fill:url(#hatch);stroke-width:1.8;fill-rule:evenodd}
+#rail .wall{stroke-width:1.8}
+#rail .mas{stroke:var(--soft);stroke-width:.8}
+#rail .void{fill:url(#voidg);stroke:none}
 #rail .cover{fill:var(--paper);fill-rule:evenodd;stroke:none}
 #rail .road.dash{stroke-dasharray:5 5}
 #rail .pp{stroke:var(--paper)}
 #rail .car path.pp{stroke-width:1.5}
+#rail .car rect.fl,#rail .car circle.fl{stroke-width:1.1}
+#rail .car .lamp{stroke-width:.8}
 #rail .car path.pt{stroke-width:1.1}
 /* headlight: only lit in dark mode */
 #rail .beam{display:none;fill:url(#beamg);stroke:none}#rail #train{pointer-events:auto;cursor:grab;touch-action:none}
@@ -114,6 +125,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 <svg id="rail" aria-hidden="true" focusable="false">
  <defs>
   <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="hz" d="M0,0V3.2"/></pattern>
+  <linearGradient id="voidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#000;stop-opacity:.97"/><stop offset="1" style="stop-color:#000;stop-opacity:.55"/></linearGradient>
   <linearGradient id="beamg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
   <filter id="pencilx" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 0.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
  </defs>
@@ -121,13 +133,13 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <g id="track" filter="url(#pencilx)"></g>
  <g id="gates" filter="url(#pencilx)"></g>
  <g id="train">
-  <!-- five passenger carriages (rear first), then the engine (local +y points the way the train travels) -->
-  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/><rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/><path class="pp pt" d="M0,-12 V12"/><path d="M0,14 V20"/></g></g>
-  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/><rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/><path class="pp pt" d="M0,-12 V12"/><path d="M0,14 V20"/></g></g>
-  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/><rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/><path class="pp pt" d="M0,-12 V12"/><path d="M0,14 V20"/></g></g>
-  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/><rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/><path class="pp pt" d="M0,-12 V12"/><path d="M0,14 V20"/></g></g>
-  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/><rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/><path class="pp pt" d="M0,-12 V12"/><path d="M0,14 V20"/></g></g>
-  <g class="car"><path class="beam" d="M-3,21 L-17,68 Q0,76 17,68 L3,21 Z"/><g filter="url(#pencilx)"><path class="bd" d="M-7,-18 H7 V13 L0,22 L-7,13 Z"/><rect class="fl" x="-4.6" y="-15.5" width="9.2" height="8" rx="1.2"/><path d="M-4.6,-11.5 H4.6"/><path class="pp pt" d="M-6,-3 H6 M-6,2 H6 M-6,13 H6"/><circle class="fl" cx="0" cy="-0.5" r="2.4"/><circle class="fl" cx="0" cy="7" r="3.2"/><circle class="ink" cx="0" cy="7" r="1.2"/><circle class="fl lamp" cx="0" cy="16.5" r="1.7"/></g></g>
+  <!-- five passenger carriages (rear first), then the locomotive (local +y points the way the train travels) -->
+  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
+  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
+  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
+  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
+  <g class="car"><g filter="url(#pencilx)"><rect class="bd" x="-7" y="-15" width="14" height="30" rx="2"/><path class="pp pt" d="M-5.3,-12.5V12.5M5.3,-12.5V12.5"/><rect class="fl" x="-3.5" y="-12.5" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="-3" width="7" height="6" rx="1"/><rect class="fl" x="-3.5" y="6.5" width="7" height="6" rx="1"/><path d="M-4,15V19M4,15V19M-4,17H4"/></g></g>
+  <g class="car"><path class="beam" d="M-3,22L-17,68Q0,76 17,68L3,22Z"/><g filter="url(#pencilx)"><path class="bd" d="M-7,-19H7V13Q7,20 3,22H-3Q-7,20 -7,13Z"/><path class="pp pt" d="M-5,-16.5H5M-5,-13.5H5"/><circle class="fl" cx="0" cy="-7" r="3.3"/><path class="pp pt" d="M0,-9.6V-4.4M-2.6,-7H2.6" style="stroke:var(--ink)"/><rect class="fl" x="-5" y="-1.5" width="10" height="8" rx="1.5"/><path class="fl" d="M-5,9H5L3.6,15.5H-3.6Z"/><rect class="fl lamp" x="-3.4" y="19" width="6.8" height="1.9" rx=".9"/></g></g>
  </g>
 <path id="cover" class="cover"/>
  <g id="portal"></g>
@@ -167,12 +179,12 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  <section>
   <h2>Projects</h2>
   <div class="g proj" style="--min:400px">
-   <div class="card"><div class="ph has" style="--r:16/8"><img src="img/ttc-graph.jpg" alt="Time-distance plot of streetcar trips against the published schedule" width="1166" height="583"></div>
+   <div class="card"><div class="ph has" style="aspect-ratio:1176/859!important"><img src="img/ttc-graph.jpg" alt="Time-distance plot of streetcar trips against the published schedule" width="1176" height="859"></div>
     <span class="pill">1st place · TransitData Challenge 2026</span><span class="pill">KeplerGL</span><span class="pill">Python</span>
     <h3>TTC ScheduleWatch</h3>
     <p>A free stop-level schedule adherence and equity web tool built on AVL and GTFS data. It shows where delays start, which times of day and neighbourhoods carry the largest gaps, and where the streetcar schedule itself may need recalibrating.</p>
     <a class="btn" href="#ttc">open project →</a></div>
-   <div class="card"><div class="ph" style="--r:16/8"><span>Project 02 — coming soon</span></div>
+   <div class="card"><div class="ph" style="aspect-ratio:1176/859!important"><span>Project 02 — coming soon</span></div>
     <span class="pill">coming soon</span>
     <h3>Project 02</h3>
     <p>A design tool for calming traffic on residential street networks. You mark a neighbourhood’s entrances and exits, and the tool generates layouts of interventions and one-way streets. It develops multiple weighted scenarios, each with its own trade-offs.</p>
@@ -198,7 +210,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
     <p class="sm">I started in September 2025 as Events Coordinator, helping with ~15 social events, before becoming Co-President.</p>
     <span class="pill">professional development</span><span class="pill">leadership</span></div>
    <div class="card"><p class="soft sm">Sept 2025 – present</p><h3>Director of outreach</h3><p class="soft sm">ITE University of Waterloo Student Chapter</p>
-    <p>Built a new outreach strategy that brought in over $6,000 in sponsorships, plus a database of industry contacts.</p><p>Collaborated in ITE's Annual Sandbox Competition to design a people-centric plan of a university campus.</p>
+    <p>Built a new outreach strategy that helped bring in over $6,000 in sponsorships with a database of industry contacts.</p><p>Collaborated in ITE's Annual Sandbox Competition to design a people-centric plan of a university campus.</p>
     <span class="pill">sponsorship</span><span class="pill">outreach</span><span class="pill">initiative</span></div>
    <div class="card"><p class="soft sm">Expected June 2030</p><h3>Honours planning (co-op), B.E.S.</h3><p class="soft sm">University of Waterloo</p>
     <div class="gpa"><b>3.98</b><span class="soft sm">GPA / 4.0</span></div>
@@ -234,10 +246,10 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   <div class="poster-layout">
    <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
    <div class="screens">
-    <div class="card shot-card"><a class="shot" href="img/screen-delay.png" target="_blank" rel="noopener"><img src="img/screen-delay.png" alt="Per-trip mean delay against departure hour" loading="lazy"></a></div>
-    <div class="card shot-card"><a class="shot" href="img/screen-ridge.png" target="_blank" rel="noopener"><img src="img/screen-ridge.png" alt="Route 512 East stop-by-stop reliability and scheduled time" loading="lazy"></a></div>
-    <div class="card shot-card"><a class="shot" href="img/screen-heatmap.png" target="_blank" rel="noopener"><img src="img/screen-heatmap.png" alt="Median deviation by stop and time of day" loading="lazy"></a></div>
-    <div class="card shot-card"><a class="shot" href="img/screen-daily.png" target="_blank" rel="noopener"><img src="img/screen-daily.png" alt="Daily median deviation over the analysis period" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-delay.png"><img src="img/screen-delay.png" alt="Per-trip mean delay against departure hour" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-ridge.png"><img src="img/screen-ridge.png" alt="Route 512 East stop-by-stop reliability and scheduled time" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-heatmap.png"><img src="img/screen-heatmap.png" alt="Median deviation by stop and time of day" loading="lazy"></a></div>
+    <div class="card shot-card"><a class="shot" href="img/screen-daily.png"><img src="img/screen-daily.png" alt="Daily median deviation over the analysis period" loading="lazy"></a></div>
    </div>
   </div>
  </section>
@@ -270,6 +282,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 </div>
 </main>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden><button type="button" id="lbx">close · esc</button><img alt=""></div>
 <footer><span class="hand">Neil Simmons</span> · Toronto · <a href="mailto:neil.simmons.mail@gmail.com">email</a> · <a href="https://linkedin.com/in/n-simmons" target="_blank" rel="noopener">linkedin</a></footer>
 </div>
 <script>
@@ -298,7 +311,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
 (function(){
  var MIN_MARGIN=128,GAUGE=6,TIE=10,
      OFFS=[174,140,106,72,38,0], /* centre of each car behind the engine, same order as the cars in the markup */
-     TAIL=188,NOSE=22,PAD=8,
+     TAIL=189,NOSE=22,PAD=8,
      /* engine tuning (distances in px along the track, time in seconds) */
      VMAX=1500,   /* top speed */
      ACC=520,     /* how hard it can accelerate at full power */
@@ -323,6 +336,37 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,ang:Math.atan2(b[1]-a[1],b[0]-a[0])};
  }
  function f1(n){return Math.round(n*10)/10}
+ /* tunnel portal: a brick facade with a side face, a stone arch ring, a deep dark bore and a cast shadow */
+ function portalSVG(X){
+  var s='',i,j,y,x,a,r,arc=function(r,dx,dy){dx=dx||0;dy=dy||0;return 'M'+f1(X-r+dx)+','+f1(34+dy)+'V'+f1(18+dy)+'A'+r+','+r+' 0 0 1 '+f1(X+r+dx)+','+f1(18+dy)+'V'+f1(34+dy)+'Z'};
+  s+='<defs><clipPath id="archclip"><path d="'+arc(12)+'"/></clipPath></defs>';
+  /* shadow on the ground, falling right and down */
+  s+='<path class="portal wall" style="stroke:none;opacity:.55" d="M'+f1(X+14)+',34H'+f1(X+42)+'L'+f1(X+54)+',45H'+f1(X+26)+'Z"/>';
+  /* side face of the wall, in shade */
+  s+='<path class="fl wall" d="M'+f1(X+34)+',-2L'+f1(X+41)+',3V36L'+f1(X+34)+',34Z"/><path class="portal" style="stroke:none" d="M'+f1(X+34)+',-2L'+f1(X+41)+',3V36L'+f1(X+34)+',34Z"/>';
+  /* front facade with brick courses */
+  s+='<rect class="fl wall" x="'+f1(X-34)+'" y="-4" width="68" height="38"/>';
+  for(i=0;i<7;i++){
+   y=-1+i*5;
+   if(i)s+='<path class="mas" d="M'+f1(X-34)+','+f1(y)+'H'+f1(X+34)+'"/>';
+   for(x=X-34+(i%2?4.5:9);x<X+34;x+=9)s+='<path class="mas" d="M'+f1(x)+','+f1(y)+'V'+f1(y+5)+'"/>';
+  }
+  s+='<path class="portal" style="stroke:none;opacity:.5" d="M'+f1(X+19)+',-4H'+f1(X+34)+'V34H'+f1(X+19)+'Z"/>';
+  /* arch ring with stones and a keystone */
+  s+='<path class="fl wall" style="fill-rule:evenodd" d="'+arc(17)+arc(12)+'"/>';
+  [15,35,55,75,105,125,145,165].forEach(function(d){
+   a=d*Math.PI/180;
+   s+='<path d="M'+f1(X+12*Math.cos(a))+','+f1(18-12*Math.sin(a))+'L'+f1(X+17*Math.cos(a))+','+f1(18-17*Math.sin(a))+'" style="stroke-width:1.2"/>';
+  });
+  s+='<path class="fl" style="stroke-width:1.3" d="M'+f1(X-2.8)+',-.5L'+f1(X+2.8)+',-.5L'+f1(X+2.2)+',6.5L'+f1(X-2.2)+',6.5Z"/>';
+  /* the bore: the inside wall (hatched) shows on the left and top, the dark opening sits behind it */
+  s+='<path class="fl" style="stroke:none" d="'+arc(12)+'"/><path class="portal" d="'+arc(12)+'"/>';
+  s+='<path class="void" clip-path="url(#archclip)" d="'+arc(12,4,4)+'"/><path clip-path="url(#archclip)" style="stroke-width:1.4" d="'+arc(12,4,4)+'"/>';
+  /* ground line either side of the opening */
+  s+='<path class="wall" d="M'+f1(X-42)+',34H'+f1(X-12)+'M'+f1(X+12)+',34H'+f1(X+41)+'"/>';
+  return '<g filter="url(#pencilx)">'+s+'</g>';
+ }
+
  function build(m,H){
   seed=7;
   /* gently meandering line, kept close to the middle of the margin */
@@ -398,7 +442,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
   var sid='',p0=at(0),TX=f1(p0.x),yB=Math.max(0,H-300);
   /* paper covers everything above the ground line except the tunnel opening; the hatched wall sits on top of that */
   document.getElementById('cover').setAttribute('d','M-400,-10H1000V34H-400Z M'+f1(p0.x-12)+',34V18A12,12 0 0 1 '+f1(p0.x+12)+',18V34Z');
-  document.getElementById('portal').innerHTML='<path class="portal" d="M'+f1(p0.x-17)+',34V18A17,17 0 0 1 '+f1(p0.x+17)+',18V34Z M'+f1(p0.x-12)+',34V18A12,12 0 0 1 '+f1(p0.x+12)+',18V34Z"/>';
+  document.getElementById('portal').innerHTML=portalSVG(p0.x);
   if(yB!=null){
    var N=36,LEN=260,P=[],k,u,off,y,a,b,tx,ty,l,nx,ny,e;
    for(k=0;k<=N;k++){u=k/N;y=yB+u*LEN;off=-22*(u<.3?(1-Math.cos(Math.PI*u/.3))/2:1);P.push([at(sAt(y)).x+off,y])}
@@ -410,11 +454,11 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
    sid+='<path class="rl" d="'+sideD(-GAUGE)+'"/><path class="rl" d="'+sideD(GAUGE)+'"/>';
    e=P[N];
    sid+='<path class="stop" d="M'+f1(e[0]-GAUGE-6)+','+f1(e[1])+'H'+f1(e[0]+GAUGE+6)+'"/>';
-   var vent='<rect class="fl" x="-5" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="-10" width="3.4" height="4" rx=".6"/><rect class="fl" x="-5" y="6" width="3.4" height="4" rx=".6"/><rect class="fl" x="1.6" y="6" width="3.4" height="4" rx=".6"/>';
+   var carIn=cars[0].firstElementChild.innerHTML;
    [.36,.56,.76].forEach(function(f){
     var kc=Math.round(f*N),pc=P[kc];a=P[kc-1];b=P[kc+1];
     var ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI-90;
-    sid+='<g transform="translate('+f1(pc[0])+','+f1(pc[1])+') rotate('+f1(ang)+')"><rect class="bd" x="-7" y="-14" width="14" height="28" rx="2.5"/>'+vent+'<path class="pp pt" d="M0,-12 V12"/></g>';
+    sid+='<g transform="translate('+f1(pc[0])+','+f1(pc[1])+') rotate('+f1(ang)+')">'+carIn+'</g>';
    });
   }
   ex+='<g filter="url(#pencilx)">'+sid+'</g>';
@@ -594,6 +638,29 @@ footer{margin-top:44px;padding-top:14px;border-top:1px dashed var(--line)}
  }
  train.addEventListener('pointerdown',function(){put(K_DRAG,'1');hide()});
  setInterval(tick,250);
+})();
+</script>
+<script>
+/* Image viewer: every image on the site opens enlarged in place (no new tab). Esc, a click or the close button closes it. */
+(function(){
+ var lb=document.getElementById('lb'),big=lb.querySelector('img'),x=document.getElementById('lbx'),from=null;
+ function open(img,src){from=document.activeElement;big.src=src||img.currentSrc||img.src;big.alt=img.alt||'';lb.hidden=false;x.focus()}
+ function close(){if(lb.hidden)return;lb.hidden=true;big.removeAttribute('src');if(from&&from.focus)from.focus()}
+ document.querySelectorAll('main img').forEach(function(im){
+  if(im.closest('a'))return;
+  im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','Enlarge image: '+(im.alt||''));
+  im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}});
+ });
+ document.addEventListener('click',function(e){
+  var im=e.target.closest&&e.target.closest('main img');
+  if(!im||lb.contains(im))return;
+  e.preventDefault();open(im);
+ });
+ lb.addEventListener('click',close);
+ x.addEventListener('click',function(e){e.stopPropagation();close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ lb.addEventListener('wheel',function(e){e.preventDefault()},{passive:false});
+ lb.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
 })();
 </script>
 </body>
