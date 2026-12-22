@@ -44,6 +44,7 @@ nav a:hover,nav a.on{text-decoration:underline;text-decoration-thickness:1px;tex
 .ph span{font-family:'Source Sans 3',sans-serif;font-size:.85rem;color:var(--soft);background:var(--paper);padding:0 6px}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:.85rem;margin:0 4px 6px 0}
 .btn{display:inline-block;margin-top:10px;font-family:'Source Serif 4',serif;font-size:1.4rem}
+.btn.hl{outline:2px solid var(--ink);outline-offset:6px;border-radius:4px;background:var(--paper)}
 ul{margin:6px 0 0;padding-left:1.1em}li{margin-bottom:3px}
 .hero-row{display:flex;gap:22px;align-items:center;margin-top:18px}
 .photo{width:170px;flex:none;margin:0;aspect-ratio:1}
@@ -244,7 +245,7 @@ main img{cursor:zoom-in}
   <div class="card"><h3>Recognition</h3><ul class="sm"><li>1st place, TransitData Challenge 2026</li><li>Presented at the TransitData Conference</li><li>Poster at MpactTO26, 2026</li><li>Recognized by the Future Cities Institute</li></ul></div>
  </section>
      <section><h2>Screens</h2>
-  <p style="margin:0 0 14px"><a class="btn sketch-link" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener"><svg class="sk" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10,30 C8,12 52,2 104,4 C158,6 196,18 192,34 C188,52 140,59 96,57 C50,55 6,46 10,28 C12,18 40,10 78,8"/></svg>Open the TTC ScheduleWatch website →</a></p>
+  <p style="margin:0 0 14px"><a class="btn sketch-link" id="live-link" href="https://huggingface.co/spaces/neil-simmons/TTC-ScheduleWatch" target="_blank" rel="noopener"><svg class="sk" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10,30 C8,12 52,2 104,4 C158,6 196,18 192,34 C188,52 140,59 96,57 C50,55 6,46 10,28 C12,18 40,10 78,8"/></svg>Open the TTC ScheduleWatch website →</a></p>
   <div class="poster-layout">
    <div class="poster"><object data="img/poster.pdf#view=FitH" type="application/pdf"><p>Open the <a href="img/poster.pdf" target="_blank" rel="noopener">poster PDF</a>.</p></object></div>
    <div class="screens">
@@ -297,6 +298,10 @@ main img{cursor:zoom-in}
   document.title=titles[h];window.scrollTo(0,0);
  }
  window.addEventListener('hashchange',route);route();
+ /* link from a CV or elsewhere: /?highlight=live#ttc scrolls to the Open button and outlines it */
+ if(/[?&]highlight=live\b/.test(location.search)&&location.hash==='#ttc'){
+  window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('live-link');if(b){b.classList.add('hl');b.scrollIntoView({block:'center'})}},150)});
+ }
  var root=document.documentElement,tg=document.getElementById('tg'),mq=window.matchMedia('(prefers-color-scheme: dark)');
  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
  function label(){tg.innerHTML=isDark()?'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'}
