@@ -114,11 +114,11 @@ main img{cursor:zoom-in}
 #rail .car path.pt{stroke-width:1.1}
 /* headlight: only lit in dark mode */
 #rail .beam{display:none;fill:url(#beamg);stroke:none}#rail #train{pointer-events:auto;cursor:grab;touch-action:none}
-:root[data-theme="dark"] #rail .beam{display:inline}
-:root[data-theme="dark"] #rail .lamp{fill:#FFFFFF}
+:root[data-theme="dark"] #rail .car.lit .beam{display:inline}
+:root[data-theme="dark"] #rail .car.lit .lamp{fill:#FFFFFF}
 @media (prefers-color-scheme:dark){
- :root:not([data-theme="light"]) #rail .beam{display:inline}
- :root:not([data-theme="light"]) #rail .lamp{fill:#FFFFFF}
+ :root:not([data-theme="light"]) #rail .car.lit .beam{display:inline}
+ :root:not([data-theme="light"]) #rail .car.lit .lamp{fill:#FFFFFF}
 }
 </style>
 </head>
@@ -487,7 +487,18 @@ main img{cursor:zoom-in}
    g.l.setAttribute('class',dg?'fl sig-l':'bd sig-l');
   });
  }
+ /* the lead engine is the one facing the way the train travels; only that engine shows its headlight */
+ var lastD=null;
+ function lead(dir){
+  if(dir===lead.d)return;lead.d=dir;
+  cars[cars.length-1].classList.toggle('lit',dir>0);
+  cars[0].classList.toggle('lit',dir<0);
+ }
  function place(d){
+  /* lastD is the anchor: the lead engine changes only after the train has moved 2 px one way, so tiny settling does not flip it */
+  if(lastD===null){if(!lead.d)lead(1);lastD=d}
+  else if(d-lastD>2){lead(1);lastD=d}
+  else if(lastD-d>2){lead(-1);lastD=d}
   cars.forEach(function(car,k){
    var r=at(d-OFFS[k]);
    car.setAttribute('transform','translate('+f1(r.x)+','+f1(r.y)+') rotate('+f1(r.ang*180/Math.PI-90)+')');
@@ -543,6 +554,7 @@ main img{cursor:zoom-in}
   svg.setAttribute('width',m);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+m+' '+H);
   build(m,H);
   tgt=wanted();
+  lastD=null; /* a resize rescales the position: that is not travel, so keep the current lead engine */
   if(was&&oldL>0){pos=pos*L/oldL}else{pos=tgt;vel=0;engaged=false;thr=0}
   place(pos);
   if(Math.abs(tgt-pos)>1.5&&!reduce.matches){engaged=true;start()}
