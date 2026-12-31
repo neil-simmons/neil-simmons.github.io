@@ -621,12 +621,12 @@ main img{cursor:zoom-in}
 })();
 </script>
 <script>
-/* Hint next to the train: "try dragging me!". Shown after a third of the page, only while the train is still.
+/* Hint next to the train: "try dragging me!". Shown on the first scroll down, only while the train is still.
    Stops after three shows, or once the train has been dragged. */
 (function(){
  var train=document.getElementById('train'),home=document.getElementById('home');
  if(!train||!home)return;
- var K_DRAG='trainDragged',K_SHOWS='trainHintShows',MAX_SHOWS=3,SHOW_MS=5000,STILL_POLLS=4;
+ var K_DRAG='trainDragged',K_SHOWS='trainHintShows',MAX_SHOWS=3,SHOW_MS=5000,STILL_POLLS=1;
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
  function shows(){return parseInt(get(K_SHOWS)||'0',10)||0}
@@ -656,7 +656,7 @@ main img{cursor:zoom-in}
   still++;
   if(shown){place(r);return}
   var max=document.documentElement.scrollHeight-window.innerHeight;
-  var far=max>0&&window.pageYOffset>=max/3;
+  var far=window.pageYOffset>0;
   if(far&&still>=STILL_POLLS)show(r);
  }
  train.addEventListener('pointerdown',function(){put(K_DRAG,'1');hide()});
